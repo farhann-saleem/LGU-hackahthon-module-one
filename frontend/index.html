@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Yield Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Crop Yield Predictor</h1>
+            <p>Enter agricultural data to predict crop yield.</p>
+        </header>
+
+        <main>
+            <form id="predictionForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="rainfall_mm">Rainfall (mm)</label>
+                        <input type="number" id="rainfall_mm" name="rainfall_mm" step="0.1" min="0" required placeholder="e.g. 120.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temperature_celsius">Temperature (°C)</label>
+                        <input type="number" id="temperature_celsius" name="temperature_celsius" step="0.1" required placeholder="e.g. 25.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="days_to_harvest">Days to Harvest</label>
+                        <input type="number" id="days_to_harvest" name="days_to_harvest" min="1" required placeholder="e.g. 90">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fertilizer_used">Fertilizer Used</label>
+                        <select id="fertilizer_used" name="fertilizer_used" required>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="irrigation_used">Irrigation Used</label>
+                        <select id="irrigation_used" name="irrigation_used" required>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="region">Region</label>
+                        <select id="region" name="region" required>
+                            <option value="" disabled selected>Select Region</option>
+                            <option value="north">North</option>
+                            <option value="south">South</option>
+                            <option value="east">East</option>
+                            <option value="west">West</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soil_type">Soil Type</label>
+                        <select id="soil_type" name="soil_type" required>
+                            <option value="" disabled selected>Select Soil Type</option>
+                            <option value="sandy">Sandy</option>
+                            <option value="clay">Clay</option>
+                            <option value="loam">Loam</option>
+                            <option value="silt">Silt</option>
+                            <option value="peaty">Peaty</option>
+                            <option value="chalky">Chalky</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crop">Crop</label>
+                        <select id="crop" name="crop" required>
+                            <option value="" disabled selected>Select Crop</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="rice">Rice</option>
+                            <option value="barley">Barley</option>
+                            <option value="soybean">Soybean</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="maize">Maize</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weather_condition">Weather Condition</label>
+                        <select id="weather_condition" name="weather_condition" required>
+                            <option value="" disabled selected>Select Weather</option>
+                            <option value="sunny">Sunny</option>
+                            <option value="rainy">Rainy</option>
+                            <option value="cloudy">Cloudy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">Predict Yield</button>
+            </form>
+
+            <div id="resultContainer" class="hidden">
+                <h2>Prediction Result</h2>
+                <div class="result-value">
+                    <span id="predictedYield">--</span>
+                    <span class="unit">tons/hectare</span>
+                </div>
+            </div>
+            
+            <div id="errorContainer" class="hidden">
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
